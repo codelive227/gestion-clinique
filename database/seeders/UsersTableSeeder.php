@@ -10,7 +10,7 @@ class UsersTableSeeder extends Seeder
 {
     public function run()
     {
-        // Admin
+        /* Admin
         User::create([
             'name' => 'Admin',
             'email' => 'admin@example.com',
@@ -32,6 +32,6 @@ class UsersTableSeeder extends Seeder
             'email' => 'secretaire@example.com',
             'password' => Hash::make('password'),
             'role' => 'secretaire',
-        ]);
+        ]); */
     }
 }

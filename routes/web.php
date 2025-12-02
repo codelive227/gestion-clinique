@@ -149,6 +149,26 @@ Route::middleware('auth')->group(function () {
 
         // Ordonnance PDF
         Route::get('/ordonnances/{ordonnance}/pdf', [OrdonnanceController::class, 'downloadPdf'])->name('ordonnances.pdf');
+
+        Route::get('/rendezvous/calendar', [RendezvousController::class, 'calendar'])->name('rendezvous.calendar');
+
+    Route::resource('documents', DocumentsPatientController::class);
+
+    // Route spécifique pour le téléchargement
+    Route::get('/documents/{document}/download', [DocumentsPatientController::class, 'download'])
+        ->name('documents.download');
+
+        // RAPPORTS
+    Route::prefix('rapports')->name('rapports.')->group(function () {
+
+        // Rapports annuels
+        Route::get('/annuel', [RapportController::class, 'annuel'])->name('annuel');
+        Route::get('/annuel/pdf/{annee}', [RapportController::class, 'annuelPDF'])->name('annuel.pdf');
+
+        // Rapports mensuels
+        Route::get('/mensuel', [RapportController::class, 'mensuel'])->name('mensuel');
+        Route::get('/mensuel/pdf/{mois}/{annee}', [RapportController::class, 'mensuelPDF'])->name('mensuel.pdf');
+    });
     });
 
     /*

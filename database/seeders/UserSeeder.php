@@ -18,7 +18,7 @@ class UserSeeder extends Seeder
             'role' => 'admin',
             'email_verified_at' => now()
         ]);
-
+       /*
         // Médecin
         User::create([
             'name' => 'Dr. Souley',
@@ -44,6 +44,6 @@ class UserSeeder extends Seeder
         //     'password' => Hash::make('Patient123!'),
         //     'role' => 'patient',
         //     'email_verified_at' => now()
-        // ]);
+        // ]); */
     }
 }
